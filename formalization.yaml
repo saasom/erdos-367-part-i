@@ -1,0 +1,157 @@
+version: "v0.4"
+result_origin: source-based
+
+project:
+  name: "Erdős 367(i) and an explicit radical bound for consecutive products"
+  description: >-
+    For k,n ≥ 1 write P = ∏_{0 ≤ j < k}(n+j) and D = ∏_{0 ≤ j < k} B₂(n+j),
+    where B₂ keeps each whole prime power of exponent at least two. For every
+    ε > 0 we prove rad(P) ≥ exp(−A) n^(k−1−ε) and
+    D ≤ exp(2(k log k + A)) n^(2+2ε). Here f(X) = ∏_{0 ≤ j < k}(X+j),
+    A = (k+1) (1 + log ∑ᵢ |fᵢ|) R(k+1,⌈1/min(ε,1)⌉), and R is granvilleCutoff,
+    defined explicitly in Erdos367Challenge.lean. This proves GeneralK.RadLB k.
+    For every fixed positive k we construct a single real sequence e tending
+    to zero with D ≤ n^(2+e(n)) eventually, as in Erdős problem 367(i).
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem #367"
+    authors: ["Thomas F. Bloom"]
+    type: website
+    id: "https://www.erdosproblems.com/367"
+    location: "First question, accessed 13 December 2026"
+    relationship: formalizes
+    note: "Product of the powerful parts of the individual integers. The stronger Oₖ(n²) question is outside the scope."
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: book
+    id: "L’Enseignement Mathématique, Monographie 28 (1980)"
+    location: "p. 68"
+    relationship: background
+    note: "Bibliographic source identified by the Erdős Problems entry for 367."
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors: ["Paul Erdős"]
+    type: paper
+    id: "https://www.erdosproblems.com/935"
+    location: "Fifth Manitoba Conference on Numerical Mathematics, Winnipeg (1975), proceedings (1976), pp. 25–44"
+    relationship: background
+    note: "The link records Er76d and the related question about the powerful part of the entire product."
+  - title: "Formal Conjectures — Erdős problem 367"
+    authors: ["The Formal Conjectures Authors"]
+    type: Lean formalization
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/ErdosProblems/367.lean"
+    location: "Erdos367.B and Erdos367.erdos_367.parts.i"
+    relationship: formalizes
+    license: "Apache-2.0"
+    note: "We use the definition and statement verbatim with Mathlib imports and omit the project-specific attributes."
+  - title: "LeanPool — Conditional upper bound on B₂ via a radical lower bound (Erdős #367)"
+    authors: ["Scott D. Hughes"]
+    type: Lean formalization
+    id: "https://github.com/LeanPool/lean-pool/blob/fbb27e23342654e4b57c75774aead12609682c8d/LeanPool/Erdos367/GeneralKUpperBound.lean"
+    location: "GeneralK.rad, F, RadLB, lemma_star and B2_upper_bound"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: >-
+      We prove the stated RadLB hypothesis and give a valuation proof of
+      the reduction. We additionally compare the two powerful-part products
+      and construct a vanishing exponent.
+  - title: "Effective Granville, Ridout, and Roth inequalities via whole-value scalar Bézout clearing"
+    authors: ["Sigurd Høystad"]
+    type: Lean formalization
+    id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    location: "Solution.lean, EffectiveGranville.effective_granville_additive"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: >-
+      The squarefree form Y ∏ⱼ(X+jY) at (n,1) gives the explicit loss A.
+      For comparison, the same theorem with XY(X−Y) at (c,a), for coprime
+      a+b=c with positive a,b, gives the abc radical and height log c.
+      This proof uses the general theorem directly without an abc hypothesis.
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices 1998, issue 19, pp. 991–1009"
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorems A and B"
+    note: >-
+      Theorem A addresses abc directly. Theorem B treats moving binary
+      forms over number fields. We use the explicit rational Granville
+      bound whose Lean proof incorporates Witt-ring methods from this work.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorem 3.1"
+    note: "The one-target obstruction enters through its Lean variant in the imported Granville proof."
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: "Direct Lake dependency GranvilleRidout supplies the all-height theorem and explicit cutoff."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/ErdosProblems/367.lean"
+    relationship: adapts
+    note: "Preserves the exact half-open interval and little-o quantifiers of part (i)."
+  - id: "https://github.com/LeanPool/lean-pool/blob/fbb27e23342654e4b57c75774aead12609682c8d/LeanPool/Erdos367/GeneralKUpperBound.lean"
+    relationship: adapts
+    note: "The general-length conditional theorem concerns B₂(P). Here RadLB holds for every k ≥ 1."
+  - id: "https://github.com/steven-khimba/open-math-agents/blob/664375fa9f0f4bbfc7c2a5c54caa1a6a4270cef3/research/Erdos935/All935.lean"
+    relationship: other
+    note: >-
+      All935 gives a separate route via polynomial covering and abc for
+      the eventual bound on B₂(P) when k ≥ 2. Together with D ≤ B₂(P),
+      the length-one case and the logarithmic argument, it also yields 367(i).
+      We do not import this development or claim priority.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N32", "11N37", "11A25"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad’s direction, Gemini Neon and GPT-6.3 Astra contributed
+    to research, formalization, documentation and local verification.
+
+status:
+  scope: >-
+    Four compared results. All constants are explicit real expressions.
+    The standalone challenge has one comparison placeholder per result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GeneralK.radical_consecutive_product_lower"
+      file: "Erdos367Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "GeneralK.radLB"
+      file: "Erdos367Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "Erdos367.powerful_part_product_effective_upper"
+      file: "Erdos367Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "Erdos367.erdos_367.parts.i"
+      file: "Erdos367Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local statement comparison, proof replay, dependency audit and metadata
+    review. No claim of peer review, priority or exhaustive literature coverage.
